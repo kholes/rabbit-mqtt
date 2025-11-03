@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  rabbitmq:
+    restart: always
+    build: 
+      context: './rabbitmq'
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"   # AMQP
+      - "15672:15672" # RabbitMQ Management
+      - "1883:1883"   # MQTT TCP
+      - "15675:15675" # MQTT over WebSocket
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: 123admin456
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
