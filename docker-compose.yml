@@ -19,3 +19,9 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+    networks:
+      - sm-net
+      
+networks:
+  sm-net:
+    external: true
